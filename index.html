@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>你好张皓涵</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a2a;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+            transition: all 0.5s ease;
+        }
+        
+        body.brighter-mode .star {
+            background-color: #ffffff;
+            box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.7);
+            animation: twinkle-brighter 1.5s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { 
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            50% { 
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+        
+        @keyframes twinkle-brighter {
+            0%, 100% { 
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+        
+        .container {
+            max-width: 800px;
+            padding: 2rem;
+            text-align: center;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b9d;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .code-box {
+            background: rgba(20, 20, 50, 0.7);
+            border: 1px solid #3366cc;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(51, 102, 204, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .code-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b9d, #3366cc);
+        }
+        
+        .poem {
+            margin: 1.5rem 0;
+            font-size: 1.5rem;
+            line-height: 2.5rem;
+            text-align: center;
+        }
+        
+        .poem-line {
+            margin: 0.8rem 0;
+        }
+        
+        .acrostic {
+            color: #ff6b9d;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 107, 157, 0.7);
+        }
+        
+        .heart-container {
+            margin: 2rem 0;
+            position: relative;
+            height: 120px;
+        }
+        
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff6b9d;
+            font-size: 80px;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.7);
+            animation: heartbeat 1.5s infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff6b9d, #3366cc);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .message {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 1s;
+            color: #ff6b9d;
+        }
+        
+        .message.show {
+            opacity: 1;
+        }
+        
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        /* 流星效果 - 稍微减弱 */
+        .shooting-star {
+            position: fixed;
+            width: 75px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                rgba(255,255,255,0) 0%, 
+                rgba(255,255,255,0.8) 30%, 
+                rgba(255,255,255,0.8) 70%, 
+                rgba(255,255,255,0) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.7),
+                        0 0 30px 10px rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            z-index: -1;
+            filter: blur(0.5px);
+            transition: all 0.5s ease;
+        }
+        
+        body.brighter-mode .shooting-star {
+            box-shadow: 0 0 20px 7px rgba(255, 255, 255, 0.8),
+                        0 0 40px 14px rgba(255, 255, 255, 0.6);
+        }
+        
+        /* 烟花效果 */
+        .firework {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px 2px currentColor;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .firework-trail {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: currentColor;
+            box-shadow: 0 0 4px 1px currentColor;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .code-box {
+                padding: 1rem;
+            }
+            
+            .poem {
+                font-size: 1.2rem;
+            }
+            
+            .heart {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <h1>💖 张皓涵 💖</h1>
+        
+        <div class="code-box">
+            <div class="poem">
+                <div class="poem-line"><span class="acrostic">我</span>是代码世界里的游侠</div>
+                <div class="poem-line"><span class="acrostic">喜</span>欢用算法解开心灵的密码</div>
+                <div class="poem-line"><span class="acrostic">欢</span>迎你走进我的世界</div>
+                <div class="poem-line"><span class="acrostic">你</span>是我程序里最完美的对象方法</div>
+            </div>
+            
+            <div class="heart-container">
+                <div class="heart" id="heart">❤️</div>
+            </div>
+            
+            <button class="btn" id="confessBtn">点击接收我的心意</button>
+            
+            <div class="message" id="message">
+                你是我代码世界里的唯一常量，我的爱对你永不报错 ❤️
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // 创建星星背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 400;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机位置 - 覆盖整个页面
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                
+                // 随机大小
+                const size = 0.5 + Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 4;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 创建稍微减弱的小流星 - 仅在上半区
+        function createShootingStar() {
+            const shootingStar = document.createElement('div');
+            shootingStar.classList.add('shooting-star');
+            
+            // 随机决定流星方向：从左到右或从右到左
+            const direction = Math.random() > 0.5 ? 'right' : 'left';
+            
+            // 随机起始位置和结束位置 - 仅在上半区
+            let startX, startY, endX, endY;
+            const maxHeight = window.innerHeight * 0.5; // 仅在上半区
+            
+            if (direction === 'right') {
+                // 从左到右 - 仅在上半区
+                startX = -75;
+                startY = Math.random() * maxHeight;
+                endX = window.innerWidth + 75;
+                // 稍微向下倾斜，但不超过上半区
+                endY = startY + Math.random() * 50;
+                endY = Math.min(endY, maxHeight);
+            } else {
+                // 从右到左 - 仅在上半区
+                startX = window.innerWidth + 75;
+                startY = Math.random() * maxHeight;
+                endX = -75;
+                // 稍微向下倾斜，但不超过上半区
+                endY = startY + Math.random() * 50;
+                endY = Math.min(endY, maxHeight);
+            }
+            
+            shootingStar.style.left = `${startX}px`;
+            shootingStar.style.top = `${startY}px`;
+            
+            // 随机动画持续时间
+            const duration = 600 + Math.random() * 800;
+            
+            // 创建动画
+            const animation = shootingStar.animate([
+                { 
+                    transform: 'translate(0, 0)',
+                    opacity: 0
+                },
+                { 
+                    transform: 'translate(0, 0)',
+                    opacity: 0.9
+                },
+                { 
+                    transform: `translate(${endX - startX}px, ${endY - startY}px)`,
+                    opacity: 0
+                }
+            ], {
+                duration: duration,
+                easing: 'cubic-bezier(0.1, 0.8, 0.1, 1)'
+            });
+            
+            document.body.appendChild(shootingStar);
+            
+            // 创建稍微减弱的流星轨迹线
+            createStarTrail(startX, startY, endX, endY, duration);
+            
+            // 动画结束后移除元素
+            animation.onfinish = () => {
+                shootingStar.remove();
+            };
+        }
+        
+        // 创建稍微减弱的流星轨迹线
+        function createStarTrail(startX, startY, endX, endY, duration) {
+            const trailCount = 3; // 减少轨迹数量
+            for (let i = 0; i < trailCount; i++) {
+                setTimeout(() => {
+                    const trail = document.createElement('div');
+                    trail.classList.add('shooting-star');
+                    
+                    // 稍微调整轨迹位置
+                    const offsetX = (Math.random() - 0.5) * 10;
+                    const offsetY = (Math.random() - 0.5) * 10;
+                    
+                    trail.style.left = `${startX + offsetX}px`;
+                    trail.style.top = `${startY + offsetY}px`;
+                    trail.style.opacity = '0.5'; // 降低轨迹透明度
+                    trail.style.width = '60px'; // 减小轨迹长度
+                    
+                    document.body.appendChild(trail);
+                    
+                    // 轨迹动画
+                    const trailAnimation = trail.animate([
+                        { 
+                            transform: 'translate(0, 0)',
+                            opacity: 0.5
+                        },
+                        { 
+                            transform: `translate(${endX - startX}px, ${endY - startY}px)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: duration * 1.2,
+                        easing: 'cubic-bezier(0.1, 0.8, 0.1, 1)'
+                    });
+                    
+                    // 动画结束后移除元素
+                    trailAnimation.onfinish = () => {
+                        trail.remove();
+                    };
+                }, i * 60);
+            }
+        }
+        
+        // 创建多个流星 - 仅在上半区
+        function createMultipleShootingStars() {
+            const count = 3 + Math.floor(Math.random() * 2); // 3-4个流星
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => createShootingStar(), i * 250);
+            }
+        }
+        
+        // 创建稍微减弱的烟花效果
+        function createFireworks() {
+            const colors = [
+                '#ff6b9d', '#3366cc', '#ffcc00', '#00ccff', '#ff3366', 
+                '#33cc33', '#cc33ff', '#ff9933', '#66ff33', '#33ffcc',
+                '#ff3333', '#9933ff', '#ff66cc', '#66ffcc', '#ff9966'
+            ];
+            
+            // 创建烟花
+            for (let i = 0; i < 18; i++) {
+                setTimeout(() => {
+                    const centerX = window.innerWidth / 2;
+                    const centerY = window.innerHeight / 2;
+                    
+                    // 随机烟花位置 - 覆盖整个页面
+                    const fireworkX = centerX + (Math.random() - 0.5) * window.innerWidth * 0.8;
+                    const fireworkY = centerY + (Math.random() - 0.5) * window.innerHeight * 0.8;
+                    
+                    // 创建烟花粒子 - 稍微减少粒子数量
+                    const particleCount = 70 + Math.floor(Math.random() * 40); // 70-110个粒子
+                    
+                    // 先创建上升轨迹
+                    createFireworkRise(fireworkX, fireworkY, colors);
+                    
+                    // 延迟创建爆炸效果
+                    setTimeout(() => {
+                        for (let j = 0; j < particleCount; j++) {
+                            const firework = document.createElement('div');
+                            firework.classList.add('firework');
+                            
+                            // 随机颜色
+                            const color = colors[Math.floor(Math.random() * colors.length)];
+                            firework.style.backgroundColor = color;
+                            firework.style.color = color;
+                            
+                            // 设置起始位置
+                            firework.style.left = `${fireworkX}px`;
+                            firework.style.top = `${fireworkY}px`;
+                            
+                            // 随机角度和距离 - 稍微减少爆炸范围
+                            const angle = Math.random() * Math.PI * 2;
+                            const distance = 70 + Math.random() * 180;
+                            const duration = 1000 + Math.random() * 1200;
+                            
+                            // 随机大小 - 稍微减小粒子大小
+                            const size = 3 + Math.random() * 5;
+                            firework.style.width = `${size}px`;
+                            firework.style.height = `${size}px`;
+                            
+                            // 创建动画
+                            const animation = firework.animate([
+                                { 
+                                    transform: 'translate(0, 0) scale(1)',
+                                    opacity: 1
+                                },
+                                { 
+                                    transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`,
+                                    opacity: 0
+                                }
+                            ], {
+                                duration: duration,
+                                easing: 'cubic-bezier(0.1, 0.8, 0.1, 1)'
+                            });
+                            
+                            document.body.appendChild(firework);
+                            
+                            // 动画结束后移除元素
+                            animation.onfinish = () => {
+                                firework.remove();
+                            };
+                        }
+                    }, 600);
+                }, i * 180); // 增加烟花之间的延迟
+            }
+        }
+        
+        // 创建烟花上升轨迹
+        function createFireworkRise(startX, startY, colors) {
+            const rise = document.createElement('div');
+            rise.classList.add('firework-trail');
+            
+            // 随机颜色
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            rise.style.backgroundColor = color;
+            rise.style.color = color;
+            
+            // 设置起始位置
+            rise.style.left = `${startX}px`;
+            rise.style.top = `${window.innerHeight}px`;
+            
+            document.body.appendChild(rise);
+            
+            // 上升动画
+            const riseAnimation = rise.animate([
+                { 
+                    transform: 'translate(0, 0)',
+                    opacity: 1
+                },
+                { 
+                    transform: `translate(0, ${startY - window.innerHeight}px)`,
+                    opacity: 0
+                }
+            ], {
+                duration: 600,
+                easing: 'cubic-bezier(0.1, 0.8, 0.1, 1)'
+            });
+            
+            // 动画结束后移除元素
+            riseAnimation.onfinish = () => {
+                rise.remove();
+            };
+        }
+        
+        // 稍微减弱所有星星和流星的亮度增强效果
+        function enhanceBrightness() {
+            document.body.classList.add('brighter-mode');
+            
+            // 4秒后恢复正常亮度
+            setTimeout(() => {
+                document.body.classList.remove('brighter-mode');
+            }, 4000);
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            
+            // 创建初始流星群 - 仅在上半区
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => createMultipleShootingStars(), i * 1500);
+            }
+            
+            // 每隔几秒创建一组流星 - 仅在上半区
+            setInterval(() => {
+                createMultipleShootingStars();
+            }, 2500);
+            
+            // 按钮点击事件
+            const confessBtn = document.getElementById('confessBtn');
+            const message = document.getElementById('message');
+            const heart = document.getElementById('heart');
+            
+            confessBtn.addEventListener('click', () => {
+                message.classList.add('show');
+                
+                // 创建爱心粒子效果
+                createHeartParticles();
+                
+                // 创建稍微减弱的烟花庆祝效果
+                createFireworks();
+                
+                // 稍微减弱所有星星和流星的亮度增强效果
+                enhanceBrightness();
+                
+                // 改变按钮文本
+                confessBtn.textContent = '我的心已被你捕获 💘';
+                confessBtn.disabled = true;
+                
+                // 增加更多流星庆祝
+                for (let i = 0; i < 7; i++) {
+                    setTimeout(() => createMultipleShootingStars(), i * 400);
+                }
+            });
+            
+            // 点击爱心效果
+            heart.addEventListener('click', () => {
+                createHeartParticles();
+            });
+        });
+        
+        // 创建爱心粒子效果
+        function createHeartParticles() {
+            const heart = document.getElementById('heart');
+            const heartRect = heart.getBoundingClientRect();
+            const heartX = heartRect.left + heartRect.width / 2;
+            const heartY = heartRect.top + heartRect.height / 2;
+            
+            for (let i = 0; i < 22; i++) {
+                const particle = document.createElement('div');
+                particle.innerHTML = '❤️';
+                particle.style.position = 'fixed';
+                particle.style.left = `${heartX}px`;
+                particle.style.top = `${heartY}px`;
+                particle.style.fontSize = '20px';
+                particle.style.zIndex = '10';
+                particle.style.pointerEvents = 'none';
+                particle.style.opacity = '1';
+                
+                // 随机动画
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 130;
+                const duration = 1 + Math.random() * 1;
+                
+                particle.style.transition = `all ${duration}s ease-out`;
+                
+                document.body.appendChild(particle);
+                
+                // 触发动画
+                setTimeout(() => {
+                    const endX = heartX + Math.cos(angle) * distance;
+                    const endY = heartY + Math.sin(angle) * distance;
+                    
+                    particle.style.left = `${endX}px`;
+                    particle.style.top = `${endY}px`;
+                    particle.style.opacity = '0';
+                }, 10);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    particle.remove();
+                }, duration * 1000 + 100);
+            }
+        }
+    </script>
+</body>
+</html>
